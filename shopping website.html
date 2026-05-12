@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAJIA | Elite Couture & Lifestyle</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #0A0A0A;
+            --white: #FFFFFF;
+            --soft-gray: #F8F8F8;
+            --dark-gray: #1C1C1C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--white); color: var(--black); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+
+        /* --- NAVIGATION --- */
+        header { 
+            background: var(--white); padding: 20px 8%; 
+            position: sticky; top: 0; z-index: 1000; 
+            border-bottom: 1px solid #eee;
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 700; letter-spacing: 5px; color: var(--black); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        .nav-links a:hover { color: var(--gold); }
+        
+        .nav-icons { display: flex; gap: 20px; font-size: 18px; align-items: center; }
+        .cart-icon { position: relative; cursor: pointer; }
+        .cart-count { 
+            position: absolute; top: -10px; right: -10px; background: var(--gold); 
+            color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; 
+        }
+
+        /* --- PAGE CONTENT HANDLING --- */
+        .page { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+            url('https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+        }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(40px, 8vw, 80px); margin-bottom: 20px; }
+        .btn-gold { 
+            background: var(--gold); color: white; padding: 15px 40px; border: none; 
+            text-transform: uppercase; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn-gold:hover { background: var(--black); color: var(--gold); }
+
+        /* --- SECTIONS --- */
+        .container { padding: 80px 8%; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 32px; text-align: center; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 3px; }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { position: relative; text-align: center; transition: 0.3s; overflow: hidden; }
+        .product-card img { width: 100%; height: 400px; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-info { padding: 20px 0; }
+        .product-info h3 { font-size: 16px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .price { font-weight: 600; color: var(--gold); font-size: 18px; }
+
+        /* --- CART PAGE --- */
+        .cart-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        .cart-table th { text-align: left; padding-bottom: 20px; border-bottom: 1px solid #eee; text-transform: uppercase; font-size: 12px; }
+        .cart-item { border-bottom: 1px solid #eee; }
+        .cart-item td { padding: 20px 0; }
+        .cart-total-box { margin-top: 40px; text-align: right; border-top: 2px solid var(--black); padding-top: 20px; }
+
+        /* --- CHECKOUT FORM --- */
+        .checkout-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; margin-top: 40px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; outline: none; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--black); color: white; padding: 80px 8% 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 60px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; font-family: 'Cinzel', serif; letter-spacing: 2px; }
+        .footer-col p, .footer-col li { font-size: 14px; opacity: 0.7; line-height: 2; list-style: none; }
+        .bottom-bar { text-align: center; padding-top: 40px; border-top: 1px solid #222; font-size: 12px; opacity: 0.5; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo" onclick="showPage('home')">SHAJIA</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('shop')">Collections</a></li>
+                <li><a onclick="showPage('about')">The Maison</a></li>
+                <li><a onclick="showPage('contact')">Concierge</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fa fa-search"></i>
+                <div class="cart-icon" onclick="showPage('cart')">
+                    <i class="fa fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 style="letter-spacing: 10px;">SIGNATURE LUXURY</h1>
+                <p style="letter-spacing: 3px; margin-bottom: 30px; font-size: 14px; text-transform: uppercase;">Elegance in every thread</p>
+                <button class="btn-gold" onclick="showPage('shop')">Explore Collection</button>
+            </div>
+        </section>
+        
+        <div class="container">
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="product-grid" id="featured-products">
+                </div>
+        </div>
+    </main>
+
+    <main id="shop" class="page">
+        <div class="container">
+            <h2 class="section-title">All Collections</h2>
+            <div class="product-grid" id="full-catalog">
+                </div>
+        </div>
+    </main>
+
+    <main id="about" class="page">
+        <div class="container" style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <h2 class="section-title">The Maison Shajia</h2>
+            <p style="line-height: 2; font-size: 18px; color: var(--dark-gray);">
+                Founded on the principles of timeless elegance and elite craftsmanship, Shajia represents the pinnacle of luxury fashion in Pakistan. 
+                Our flagship boutique in Racecourse, Rawalpindi serves as a sanctuary for those who appreciate the finer details of couture and lifestyle.
+            </p>
+            <img src="https://images.pexels.com/photos/1036856/pexels-photo-1036856.jpeg?auto=compress&cs=tinysrgb&w=1000" style="width: 100%; margin-top: 50px; border-radius: 4px;">
+        </div>
+    </main>
+
+    <main id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">Contact Concierge</h2>
+            <div class="checkout-grid" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <h4>Boutique Location</h4>
+                    <p style="margin: 20px 0; opacity: 0.7;">
+                        Plot 42, Elite Commercial Zone,<br>
+                        Racecourse Road, Rawalpindi.<br>
+                        Pakistan.
+                    </p>
+                    <p><strong>Phone:</strong> +92 51 1234567</p>
+                    <p><strong>Email:</strong> concierge@shajia.com</p>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Message sent to Concierge.');">
+                    <div class="form-group"><input type="text" placeholder="Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email" required></div>
+                    <div class="form-group"><textarea placeholder="Message" style="width:100%; height:150px; padding:12px; border:1px solid #ddd;"></textarea></div>
+                    <button class="btn-gold">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <main id="cart" class="page">
+        <div class="container">
+            <h2 class="section-title">Your Bag</h2>
+            <div id="cart-content">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Item Details</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body"></tbody>
+                </table>
+                
+                <div class="checkout-grid">
+                    <div>
+                        <h4 style="margin-bottom: 20px; text-transform: uppercase;">Shipping Information</h4>
+                        <form id="orderForm">
+                            <div class="form-group"><label>Full Name</label><input type="text" required id="oName"></div>
+                            <div class="form-group"><label>Shipping Address</label><input type="text" value="Racecourse, Rawalpindi" required id="oAddr"></div>
+                            <div class="form-group"><label>Contact Number</label><input type="text" required id="oPhone"></div>
+                            <button type="submit" class="btn-gold" style="width: 100%;">Place Order (Cash on Delivery)</button>
+                        </form>
+                    </div>
+                    <div class="cart-total-box">
+                        <p style="opacity: 0.6; font-size: 14px;">Subtotal</p>
+                        <h2 style="color: var(--gold);">Rs. <span id="cart-total-amount">0</span></h2>
+                        <p style="font-size: 11px; margin-top: 10px;">Complimentary Elite Shipping Included</p>
+                    </div>
+                </div>
+            </div>
+            <div id="empty-cart" style="text-align: center; display: none; padding: 100px;">
+                <p style="margin-bottom: 20px;">Your shopping bag is empty.</p>
+                <button class="btn-gold" onclick="showPage('shop')">Start Shopping</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>SHAJIA</h4>
+                <p>Redefining luxury and lifestyle for the elite. Our pieces are crafted with obsession.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li>Couture</li>
+                    <li>Pret-a-Porter</li>
+                    <li>Accessories</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <p>Racecourse Road, Rawalpindi<br>Monday - Saturday: 11AM - 9PM</p>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            &copy; 2026 SHAJIA MAISON. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Midnight Velvet Gown", price: 85000, img: "https://images.pexels.com/photos/291762/pexels-photo-291762.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 2, name: "Gold Silk Handbag", price: 45000, img: "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 3, name: "Ivory Pearl Heels", price: 32000, img: "https://images.pexels.com/photos/3389419/pexels-photo-3389419.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 4, name: "Signature Mens Watch", price: 125000, img: "https://images.pexels.com/photos/280250/pexels-photo-280250.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 5, name: "Royal Silk Scarf", price: 12000, img: "https://images.pexels.com/photos/19090/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 6, name: "Diamond Studded Cuff", price: 180000, img: "https://images.pexels.com/photos/2850487/pexels-photo-2850487.jpeg?auto=compress&cs=tinysrgb&w=600" }
+        ];
+
+        let cart = [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if(pageId === 'cart') renderCart();
+            window.scrollTo(0,0);
+        }
+
+        function loadItems() {
+            const featured = document.getElementById('featured-products');
+            const catalog = document.getElementById('full-catalog');
+            
+            products.forEach(p => {
+                const card = `
+                    <div class="product-card">
+                        <img src="${p.img}" alt="${p.name}">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="price">Rs. ${p.price.toLocaleString()}</p>
+                            <button class="btn-gold" style="margin-top:15px; padding: 10px 20px; font-size:11px;" onclick="addToBag(${p.id})">Add to Bag</button>
+                        </div>
+                    </div>
+                `;
+                if(p.id <= 3) featured.innerHTML += card;
+                catalog.innerHTML += card;
+            });
+        }
+
+        function addToBag(id) {
+            const p = products.find(x => x.id === id);
+            cart.push(p);
+            document.getElementById('cart-count').innerText = cart.length;
+            alert(p.name + " added to your elite collection.");
+        }
+
+        function renderCart() {
+            const body = document.getElementById('cart-items-body');
+            const total = document.getElementById('cart-total-amount');
+            const content = document.getElementById('cart-content');
+            const empty = document.getElementById('empty-cart');
+            
+            if(cart.length === 0) {
+                content.style.display = "none";
+                empty.style.display = "block";
+                return;
+            }
+            
+            content.style.display = "block";
+            empty.style.display = "none";
+            body.innerHTML = "";
+            let sum = 0;
+
+            cart.forEach((item, index) => {
+                sum += item.price;
+                body.innerHTML += `
+                    <tr class="cart-item">
+                        <td style="display:flex; align-items:center; gap:20px;">
+                            <img src="${item.img}" width="60">
+                            <span>${item.name}</span>
+                        </td>
+                        <td>Rs. ${item.price.toLocaleString()}</td>
+                        <td><i class="fa fa-times" onclick="removeFromBag(${index})" style="cursor:pointer; color:red;"></i></td>
+                    </tr>
+                `;
+            });
+            total.innerText = sum.toLocaleString();
+        }
+
+        function removeFromBag(index) {
+            cart.splice(index, 1);
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+        }
+
+        document.getElementById('orderForm').onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('oName').value;
+            alert("Congratulations " + name + ".\nYour order has been placed. Our courier will arrive at Racecourse, Rawalpindi shortly.");
+            cart = [];
+            document.getElementById('cart-count').innerText = "0";
+            showPage('home');
+        };
+
+        loadItems();
+    </script>
+</body>
+</html>
